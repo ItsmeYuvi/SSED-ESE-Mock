@@ -1,0 +1,13 @@
+groups:
+  - name: taskflow
+    rules:
+      - alert: TaskFlowDown
+        expr: up{job="taskflow"} == 0
+        for: 10s
+        annotations:
+          summary: TaskFlow metrics unavailable
+      - alert: HighLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="taskflow",route!="/metrics"}[1m]))) > 0.5
+        for: 30s
+        annotations:
+          summary: TaskFlow p95 exceeds 500 ms
