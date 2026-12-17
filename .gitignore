@@ -12,3 +12,4 @@ junit.xml
 *.log
 *.tfplan
 *.kubeconfig
+.incident.env
