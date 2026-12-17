@@ -1,0 +1,15 @@
+ Container vagrant-frontend-1  Started
+NAME                 IMAGE                                COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+vagrant-backend-1    localhost:5000/ssed-backend:1.0.0    "docker-entrypoint.s…"   backend    20 seconds ago   Up 2 seconds              3003/tcp
+vagrant-frontend-1   localhost:5000/ssed-frontend:1.0.0   "/docker-entrypoint.…"   frontend   19 seconds ago   Up 1 second               0.0.0.0:80->80/tcp, [::]:80->80/tcp
+vagrant-postgres-1   postgres:16-alpine                   "docker-entrypoint.s…"   postgres   21 seconds ago   Up 18 seconds (healthy)   5432/tcp
+vagrant-redis-1      redis:7-alpine                       "docker-entrypoint.s…"   redis      21 seconds ago   Up 18 seconds (healthy)   6379/tcp
+Status: active
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW       Anywhere                  
+80/tcp                     ALLOW       Anywhere                  
+22/tcp (v6)                ALLOW       Anywhere (v6)             
+80/tcp (v6)                ALLOW       Anywhere (v6)             
+

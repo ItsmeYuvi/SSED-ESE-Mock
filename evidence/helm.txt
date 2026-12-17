@@ -1,0 +1,30 @@
+NAME: ssed-release
+LAST DEPLOYED: Thu Dec 17 22:53:05 2026
+NAMESPACE: rehearsal
+STATUS: deployed
+REVISION: 1
+TEST SUITE: None
+TaskFlow 1.0.0
+Release "ssed-release" has been upgraded. Happy Helming!
+NAME: ssed-release
+LAST DEPLOYED: Thu Dec 17 22:53:26 2026
+NAMESPACE: rehearsal
+STATUS: deployed
+REVISION: 2
+TEST SUITE: None
+TaskFlow 2.0.0
+Rollback was a success! Happy Helming!
+TaskFlow 1.0.0
+REVISION	UPDATED                 	STATUS    	CHART            	APP VERSION	DESCRIPTION     
+1       	Thu Dec 17 22:53:05 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Install complete
+2       	Thu Dec 17 22:53:26 2026	superseded	ssed-makeup-0.1.0	1.0.0      	Upgrade complete
+3       	Thu Dec 17 22:53:43 2026	deployed  	ssed-makeup-0.1.0	1.0.0      	Rollback to 1   
+release "ssed-release" uninstalled
+NAME                                 READY   STATUS        RESTARTS   AGE
+pod/ssed-backend-8659dcf84d-f5s5j    0/1     Error         0          53s
+pod/ssed-frontend-86686f5c98-42hqs   0/1     Completed     0          14s
+pod/ssed-frontend-86686f5c98-ctw8h   0/1     Completed     0          16s
+pod/ssed-frontend-86686f5c98-d9b2l   0/1     Completed     0          15s
+pod/ssed-postgres-7bccbc96f8-96rdq   1/1     Terminating   0          53s
+pod/ssed-redis-6d7cf5fdcd-9g2q5      0/1     Completed     0          53s
+No resources found in rehearsal namespace.

@@ -1,0 +1,12 @@
+GET /health 200
+{ status: 'ok', postgres: 'ok', redis: 'ok' }
+POST /api/auth/register 201
+POST /api/auth/login 200
+POST /api/tasks 201
+GET /api/tasks 200
+postgres
+GET /api/tasks 200
+redis-cache
+PATCH /api/tasks/2 200
+GET /api/tasks 200
+Cache invalidated after edit
