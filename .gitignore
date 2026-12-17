@@ -7,3 +7,9 @@ dist/
 crash.log
 report.json
 junit.xml
+
+evidence/
+vm-launch.txt
+*.plan
+.local/
+TaskFlow-Mock.zip

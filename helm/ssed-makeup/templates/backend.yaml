@@ -1,0 +1,9 @@
+{{- if ne .Release.Namespace .Values.backendNamespace }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  type: ExternalName
+  externalName: ssed-backend-svc.{{ .Values.backendNamespace }}.svc.cluster.local
+{{- end }}

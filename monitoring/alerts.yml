@@ -1,0 +1,29 @@
+groups:
+  - name: taskflow-alerts
+    rules:
+      - alert: HighRequestLatency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le)) > 0.5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated HTTP request latency on TaskFlow backend"
+          description: "95th percentile request duration exceeded 0.5s for 30s (current value: {{ $value }}s)."
+
+      - alert: BackendServiceDown
+        expr: up{job="taskflow-backend"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "TaskFlow backend service is down"
+          description: "Prometheus cannot scrape backend:3000/metrics for more than 15s."
+
+      - alert: HighHTTPErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[1m])) > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Increased HTTP 5xx error rate on TaskFlow backend"
+          description: "TaskFlow backend is returning 5xx responses."

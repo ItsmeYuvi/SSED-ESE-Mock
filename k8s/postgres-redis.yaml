@@ -1,0 +1,99 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+  labels:
+    app: taskflow
+    tier: database
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskflow
+      tier: database
+  template:
+    metadata:
+      labels:
+        app: taskflow
+        tier: database
+    spec:
+      containers:
+        - name: postgres
+          volumeMounts:
+            - name: schema
+              mountPath: /docker-entrypoint-initdb.d
+          image: postgres:16-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: taskflow
+            - name: POSTGRES_USER
+              value: taskflow_user
+            - name: POSTGRES_PASSWORD
+              value: change_this_db_password
+      volumes:
+        - name: schema
+          configMap:
+            name: taskflow-schema
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  labels:
+    app: taskflow
+    tier: database
+spec:
+  type: ClusterIP
+  selector:
+    app: taskflow
+    tier: database
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  labels:
+    app: taskflow
+    tier: cache
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: taskflow
+      tier: cache
+  template:
+    metadata:
+      labels:
+        app: taskflow
+        tier: cache
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  labels:
+    app: taskflow
+    tier: cache
+spec:
+  type: ClusterIP
+  selector:
+    app: taskflow
+    tier: cache
+  ports:
+    - name: redis
+      port: 6379
+      targetPort: 6379
